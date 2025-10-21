@@ -805,7 +805,7 @@
     <script>
         (function ($) {
             // Config
-            // const apiKey = process.env.NEWS_API_KEY;
+            const apiKey = '2872ec55d5394e98adffa093db15b0b2';
             const pageSize = 9;
             const sportsList = ["Football", "Judo", "Tennis", "Motorcycle Racing", "Volleyball", "Golf", "Chess", "Billiards", "Badminton", "Swimming", "Athletics", "Formula 1", "Cricket", "Esports",];
 
@@ -877,8 +877,10 @@
                 // show loading status (only when not appending)
                 if (!append) showStatus('Loading latest stories...', 'info', 6000);
 
-                // build endpoint (we use q and language=en sorted by publishedAt)
-                const endpoint = `/api/news?q=${encodeURIComponent(query)}&page=${pageNum}&pageSize=${pageSize}`;
+                // use proxy so it works on GitHub Pages
+                const proxy = "https://api.allorigins.win/raw?url=";
+                const apiUrl = `https://newsapi.org/v2/everything?q=${encodeURIComponent(query)}&pageSize=${pageSize}&page=${pageNum}&language=en&sortBy=publishedAt&apiKey=${apiKey}`;
+                const endpoint = proxy + encodeURIComponent(apiUrl);
 
                 // fetch
 
