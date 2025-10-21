@@ -805,7 +805,7 @@
     <script>
         (function ($) {
             // Config
-            const apiKey = '2872ec55d5394e98adffa093db15b0b2'; // provided key
+            // const apiKey = process.env.NEWS_API_KEY;
             const pageSize = 9;
             const sportsList = ["Football", "Judo", "Tennis", "Motorcycle Racing", "Volleyball", "Golf", "Chess", "Billiards", "Badminton", "Swimming", "Athletics", "Formula 1", "Cricket", "Esports",];
 
@@ -878,7 +878,9 @@
                 if (!append) showStatus('Loading latest stories...', 'info', 6000);
 
                 // build endpoint (we use q and language=en sorted by publishedAt)
-                const endpoint = `https://newsapi.org/v2/everything?q=${encodeURIComponent(query)}&pageSize=${pageSize}&page=${pageNum}&language=en&sortBy=publishedAt&apiKey=${apiKey}`;
+                const endpoint = `/api/news?q=${encodeURIComponent(query)}&page=${pageNum}&pageSize=${pageSize}`;
+
+                // fetch
 
                 try {
                     const res = await fetch(endpoint);
